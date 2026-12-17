@@ -37,10 +37,6 @@ says 15:30, and would promise a date one day too early for every order placed
 after 16:00 local time. Set the timezone next to the cut-off in the website
 settings; the default is the company's.
 
-The date arithmetic is a pure function of the moment it is given, so the
-boundary cases (one minute either side of the cut-off, a Friday order, a holiday
-chain, 31 December) are covered by a table of tests rather than by waiting for
-the right weekday.
 """,
     'author': 'ModForge',
     'license': 'OPL-1',

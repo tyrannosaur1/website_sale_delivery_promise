@@ -1,107 +1,92 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8"/>
-    <title>Delivery Promise for the Website</title>
+<meta charset="utf-8"/>
+<title>Odoo Delivery Promise for the Website</title>
 </head>
 <body>
 
-<section>
-    <h1>Delivery Promise for the Website</h1>
-    <p>
-        Shoppers hesitate when they do not know when the parcel arrives. This module
-        replaces that silence with one sentence on the product page, in the cart and
-        at checkout: <em>“Order within 3h 12m, delivered by Fri, 30 Oct”</em>.
-    </p>
-    <p>
-        The date is not a fixed text. It is computed from the shop's own calendar:
-        the daily cut-off, the days goods are prepared, the holidays the shop closes
-        on, and the extra transit days of the destination country.
-    </p>
-</section>
-<div style="font-size:22px;font-weight:700;margin:36px 0 10px">What it looks like</div>
-<div style="margin:0 0 8px"><img src="screenshot_1.png" class="img img-fluid" alt="Screenshot 1" style="border:1px solid #e7e3e5;border-radius:10px;display:block;width:100%"><div style="font-size:13px;color:#6b6b6b;margin-top:8px">The estimate sits under the price: the time left to order today, and the day the parcel arrives.</div></div>
-<div style="margin:0 0 8px"><img src="screenshot_2.png" class="img img-fluid" alt="Screenshot 2" style="border:1px solid #e7e3e5;border-radius:10px;display:block;width:100%"><div style="font-size:13px;color:#6b6b6b;margin-top:8px">The same estimate follows the cart, so the promise survives past the product page.</div></div>
+<div style="max-width:900px;margin:0 auto;padding:8px 4px 24px;color:#2b2b2b;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.65">
 
+<div style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#017E84;font-weight:600">Odoo &#183; Website / eCommerce</div>
 
-<section>
-    <h2>Where it shows</h2>
-    <ul>
-        <li><strong>Product page</strong> — under the attributes, next to the price and
-            the add-to-cart button, where the question is actually asked.</li>
-        <li><strong>Cart</strong> — one promise for the whole basket, computed from the
-            slowest line. A same-day item and a five-day item do not add up to five
-            days: the basket leaves the warehouse when the five-day item is ready.</li>
-        <li><strong>Checkout</strong> — the same sentence above the address block. The
-            destination country is known there, so its extra days are included.</li>
-        <li><strong>Order</strong> — when the order is confirmed, the promise is written
-            on it as the commitment date, unless the merchant already set one.</li>
-    </ul>
-</section>
+<h2 style="font-size:34px;line-height:1.2;margin:10px 0 10px;font-weight:700">Odoo Delivery Promise for the Website</h2>
 
-<section>
-    <h2>How the date is computed</h2>
-    <ol>
-        <li>The preparation time of the product, in working days. Products without
-            their own value follow the Sales Lead Time, so the promise never drifts
-            away from the lead time the rest of the company uses. Zero means “ships
-            today”.</li>
-        <li>The cut-off. Before it, preparation starts today; after it, on the next
-            working day. One minute either side of the cut-off is the difference
-            between this week and next week, so the comparison is inclusive and
-            tested to the minute.</li>
-        <li>Closed days. Saturdays and Sundays are closed by default and every day of
-            the week is a checkbox, so a shop that closes on Friday evening is one
-            tick away. Holidays are read from a list per website and skipped the same
-            way, including several consecutive days and a holiday that falls on a
-            Saturday anyway.</li>
-        <li>The destination country, when it has extra transit days. They are added
-            on top of the preparation time and walked over closed days too.</li>
-    </ol>
-</section>
+<h3 style="font-size:18px;color:#555;margin:0 0 18px;font-weight:500;max-width:720px">Show an estimated delivery date on the product page, in the cart and at checkout &#8212; computed from your cut-off, working days, holidays and destination country.</h3>
 
-<section>
-    <h2>Timezone</h2>
-    <p>
-        The cut-off is read in the website's own timezone. This matters more than it
-        looks: a shop in UTC+8 whose promise is computed in UTC sees 07:30 when the
-        shop clock says 15:30, so every order placed after 16:00 local time would be
-        promised a day too early. The timezone sits next to the cut-off in the
-        website settings and defaults to the company's.
-    </p>
-</section>
+<p style="font-size:15px;color:#3d3d3d;margin:0 0 14px">Shoppers hesitate when they do not know when a parcel will arrive. This Odoo module replaces vague shipping text with a live delivery promise on the product page, in the cart and at checkout: &#8220;Order within 3h 12m, delivered by Fri, 30 Oct&#8221;. The estimated delivery date is calculated from your own preparation time, daily cut-off, working week, holidays and extra transit days per destination country.</p>
 
-<section>
-    <h2>Settling the edges before your customers do</h2>
-    <ul>
-        <li>A Friday order placed after the cut-off with one preparation day lands on
-            Tuesday, not on Saturday.</li>
-        <li>31 December after the cut-off is promised in the next year, and a
-            1 January holiday moves it again.</li>
-        <li>A holiday that falls on a Saturday changes nothing, because the day was
-            already closed.</li>
-        <li>An order placed on a day the shop does not prepare starts from the next
-            open day, even if the cut-off has not passed.</li>
-        <li>A product whose preparation time is zero still ships today when the order
-            is placed before the cut-off, and tomorrow when it is not.</li>
-        <li>Turning the promise off for a website removes it everywhere: product page,
-            cart and checkout.</li>
-    </ul>
-</section>
+<p style="margin:0 0 26px">
+<span style="display:inline-block;font-size:12.5px;padding:5px 12px;border-radius:999px;background:#faf7f8;border:1px solid #e7e3e5;color:#524a4f;margin:0 8px 8px 0;white-space:nowrap">Odoo 17</span>
+<span style="display:inline-block;font-size:12.5px;padding:5px 12px;border-radius:999px;background:#faf7f8;border:1px solid #e7e3e5;color:#524a4f;margin:0 8px 8px 0;white-space:nowrap">Community &amp; Enterprise</span>
+<span style="display:inline-block;font-size:12.5px;padding:5px 12px;border-radius:999px;background:#faf7f8;border:1px solid #e7e3e5;color:#524a4f;margin:0 8px 8px 0;white-space:nowrap">Per-website calendar</span>
+</p>
 
-<section>
-    <h2>Setting it up</h2>
-    <ul>
-        <li><em>Website → Configuration → Settings → Delivery Promise</em>: switch the
-            promise on, set the cut-off and the timezone, tick the days goods are
-            prepared, and fill in the holidays and the per-country extra days.</li>
-        <li><em>Website → Configuration → Delivery Holidays</em> and <em>Delivery Days
-            per Country</em>: the same lists, for a longer calendar than the settings
-            form is comfortable with.</li>
-        <li><em>Product → Sales tab</em>: “Ships in (days)” next to the Sales Lead
-            Time, with −1 meaning “follow the lead time”.</li>
-    </ul>
-</section>
+<h2 style="font-size:22px;font-weight:700;margin:40px 0 8px">Key Features</h2>
+
+<div style="display:flex;flex-wrap:wrap;gap:0 28px;margin-top:6px">
+<div style="flex:1 1 400px;min-width:280px;font-size:14px;padding:8px 0"><span style="color:#017E84;font-weight:700;margin-right:9px">&#10003;</span><strong>Live promise with countdown:</strong> &#8220;Order within 3h 12m, delivered by Fri, 30 Oct&#8221; on the product page, in the cart and at checkout. After the cut-off or on a closed day it becomes &#8220;Order now, delivered by &lt;date&gt;&#8221;.</div>
+<div style="flex:1 1 400px;min-width:280px;font-size:14px;padding:8px 0"><span style="color:#017E84;font-weight:700;margin-right:9px">&#10003;</span><strong>Daily cut-off per website:</strong> orders placed before or at the cut-off start preparation today; after it they move to the next open day. The default is 14:00, 14.5 means 14:30, and 24 removes the cut-off.</div>
+<div style="flex:1 1 400px;min-width:280px;font-size:14px;padding:8px 0"><span style="color:#017E84;font-weight:700;margin-right:9px">&#10003;</span><strong>Working week per website:</strong> a checkbox for each day of the week. Saturday and Sunday are closed by default; closed days are skipped in every calculation, so a Friday order placed before the cut-off with one preparation day lands on Monday, not Saturday.</div>
+<div style="flex:1 1 400px;min-width:280px;font-size:14px;padding:8px 0"><span style="color:#017E84;font-weight:700;margin-right:9px">&#10003;</span><strong>Holidays per website:</strong> maintain a list of closed dates with a reason (for example National Day or stock count). Consecutive holidays and a holiday that falls on a weekend are walked over correctly, and the same date cannot be added twice.</div>
+<div style="flex:1 1 400px;min-width:280px;font-size:14px;padding:8px 0"><span style="color:#017E84;font-weight:700;margin-right:9px">&#10003;</span><strong>Extra transit days per destination country:</strong> add working days for remote or slower destinations on top of the preparation time. They are counted in working days and skipped over closed days too; at checkout the destination country is known and included.</div>
+<div style="flex:1 1 400px;min-width:280px;font-size:14px;padding:8px 0"><span style="color:#017E84;font-weight:700;margin-right:9px">&#10003;</span><strong>Preparation time per product:</strong> a &#8220;Ships in (days)&#8221; field next to the Sales Lead Time. 0 means same-day dispatch, and leaving it at -1 follows the product&#8217;s Sales Lead Time so the promise stays aligned with the rest of your operations.</div>
+<div style="flex:1 1 400px;min-width:280px;font-size:14px;padding:8px 0"><span style="color:#017E84;font-weight:700;margin-right:9px">&#10003;</span><strong>Cart promises its slowest line:</strong> a same-day item and a five-day item give the date of the five-day item, not a sum. The cart shows one promise for the whole basket.</div>
+<div style="flex:1 1 400px;min-width:280px;font-size:14px;padding:8px 0"><span style="color:#017E84;font-weight:700;margin-right:9px">&#10003;</span><strong>Website timezone:</strong> the cut-off is read in the website&#8217;s own timezone (defaulting to the company&#8217;s), so a shop in UTC+8 is not promised a day too early for orders placed late in the local afternoon.</div>
+<div style="flex:1 1 400px;min-width:280px;font-size:14px;padding:8px 0"><span style="color:#017E84;font-weight:700;margin-right:9px">&#10003;</span><strong>Commitment date on order confirmation:</strong> when an order is confirmed the promised date is written to its Commitment Date if that field is still empty and the order belongs to a website. A date typed by the merchant is never overwritten.</div>
+</div>
+
+<h2 style="font-size:22px;font-weight:700;margin:40px 0 8px">How It Works</h2>
+<ol style="font-size:14.5px;color:#3d3d3d;padding-left:22px;margin:8px 0">
+<li style="margin:0 0 8px"><strong>Configure the calendar</strong> in <em>Website &#8250; Configuration &#8250; Settings &#8250; Delivery Promise</em>: turn the promise on, set the cut-off hour and timezone, tick the days orders are prepared, and fill in holidays and extra days per country.</li>
+<li style="margin:0 0 8px"><strong>Set product preparation time:</strong> open a product&#8217;s <em>Sales</em> tab and set &#8220;Ships in (days)&#8221; next to the Sales Lead Time. Leave -1 to follow the lead time automatically, or enter 0 for same-day dispatch.</li>
+<li style="margin:0 0 8px"><strong>Shoppers see the promise:</strong> before the cut-off on an open day the product page shows the countdown to the cut-off and the delivery date; the browser ticks the countdown using the deadline sent by the server.</li>
+<li style="margin:0 0 8px"><strong>The promise follows the basket:</strong> the cart displays one estimate based on the slowest line, and checkout recalculates it with the destination country&#8217;s extra transit days.</li>
+<li style="margin:0 0 8px"><strong>The order keeps the promise:</strong> confirming the order stamps its Commitment Date with the calculated date unless a date is already set.</li>
+</ol>
+
+<h2 style="font-size:22px;font-weight:700;margin:40px 0 8px">Screenshots</h2>
+
+<div style="margin:0 0 24px"><img src="screenshot_1.png" class="img img-fluid" alt="Delivery promise with countdown under the price on the product page" style="border:1px solid #e7e3e5;border-radius:10px;display:block;width:100%"/><div style="font-size:13px;color:#6b6b6b;margin-top:8px">The estimate sits near the price: the time left to order today, and the day the parcel arrives.</div></div>
+<div style="margin:0 0 24px"><img src="screenshot_2.png" class="img img-fluid" alt="Delivery promise shown in the shopping cart" style="border:1px solid #e7e3e5;border-radius:10px;display:block;width:100%"/><div style="font-size:13px;color:#6b6b6b;margin-top:8px">The same estimate follows the cart, so the promise survives past the product page.</div></div>
+
+<h2 style="font-size:22px;font-weight:700;margin:40px 0 8px">Frequently Asked Questions</h2>
+
+<h3 style="font-size:16px;font-weight:600;margin:18px 0 4px">How do I show an estimated delivery date on an Odoo product page?</h3>
+<p style="font-size:14px;color:#3d3d3d;margin:0 0 8px">Install the module. The promise is enabled by default per website: set your cut-off hour, timezone, working days, holidays and country transit days in the website settings and per-product preparation time on the product form. The product page then shows the countdown and the promised date.</p>
+
+<h3 style="font-size:16px;font-weight:600;margin:18px 0 4px">How is the delivery date calculated?</h3>
+<p style="font-size:14px;color:#3d3d3d;margin:0 0 8px">If the shop is open and the order is placed at or before the cut-off, preparation starts today; otherwise it starts on the next open day. The product&#8217;s preparation days plus the destination country&#8217;s extra days are then counted in open days, skipping weekends and holidays.</p>
+
+<h3 style="font-size:16px;font-weight:600;margin:18px 0 4px">Does the cart add up the preparation time of every item?</h3>
+<p style="font-size:14px;color:#3d3d3d;margin:0 0 8px">No. The cart promises the date of its slowest line. A same-day item does not delay a five-day item, and it does not accelerate it either &#8212; the basket leaves when the slowest item is ready.</p>
+
+<h3 style="font-size:16px;font-weight:600;margin:18px 0 4px">What if my shop is in a different timezone from the server?</h3>
+<p style="font-size:14px;color:#3d3d3d;margin:0 0 8px">Set the &#8220;Promise timezone&#8221; next to the cut-off in the website settings; it defaults to the company&#8217;s timezone. The cut-off and the working-day checks are evaluated in that timezone, so late-afternoon orders in a UTC+8 shop are not promised a day too early.</p>
+
+<h3 style="font-size:16px;font-weight:600;margin:18px 0 4px">Will it overwrite a commitment date I entered on an order?</h3>
+<p style="font-size:14px;color:#3d3d3d;margin:0 0 8px">No. On confirmation the promised date is written to the Commitment Date only when the order belongs to a website and that field is still empty. A date entered by the merchant is left untouched. The date is stored at 12:00 in the website timezone to keep it stable across daylight-saving changes.</p>
+
+<h3 style="font-size:16px;font-weight:600;margin:18px 0 4px">Does it choose a carrier or calculate shipping rates?</h3>
+<p style="font-size:14px;color:#3d3d3d;margin:0 0 8px">No. The module calculates and displays the delivery date promise and can write it to the order&#8217;s commitment date. Carriers, shipping methods and rates remain with your delivery setup.</p>
+
+<h2 style="font-size:22px;font-weight:700;margin:40px 0 8px">Technical Details</h2>
+<table style="width:100%;border-collapse:collapse;font-size:14px">
+<tbody>
+<tr><td style="padding:10px 12px;border-bottom:1px solid #e7e3e5;background:#faf7f8;font-weight:600;color:#524a4f;width:34%">Depends on</td><td style="padding:10px 12px;border-bottom:1px solid #e7e3e5">website_sale, stock</td></tr>
+<tr><td style="padding:10px 12px;border-bottom:1px solid #e7e3e5;background:#faf7f8;font-weight:600;color:#524a4f">License</td><td style="padding:10px 12px;border-bottom:1px solid #e7e3e5">OPL-1</td></tr>
+<tr><td style="padding:10px 12px;border-bottom:1px solid #e7e3e5;background:#faf7f8;font-weight:600;color:#524a4f">Configure</td><td style="padding:10px 12px;border-bottom:1px solid #e7e3e5">Website &#8250; Configuration &#8250; Settings &#8250; Delivery Promise; Website &#8250; Configuration &#8250; Delivery Holidays; Website &#8250; Configuration &#8250; Delivery Days per Country</td></tr>
+</tbody>
+</table>
+
+<h2 style="font-size:22px;font-weight:700;margin:40px 0 8px">Supported Editions</h2>
+<p style="font-size:14.5px;color:#3d3d3d;margin:0 0 8px">Community &amp; Enterprise &nbsp;|&nbsp; Odoo 17</p>
+
+<h2 style="font-size:22px;font-weight:700;margin:40px 0 8px">Support</h2>
+<p style="font-size:14px;color:#3d3d3d;margin:0">Questions about setup or a feature? Contact us through the Support button on this page.</p>
+
+<div style="border-top:1px solid #e7e3e5;margin-top:36px;padding-top:14px;font-size:12.5px;color:#8a8189">website_sale_delivery_promise &#183; ModForge</div>
+</div>
 
 </body>
 </html>

@@ -1,9 +1,8 @@
 # -*- coding: utf-8 -*-
 {
-    'name': 'Delivery Promise for the Website',
+    'name': 'Odoo Delivery Promise | Estimated Delivery Date on Product, Cart & Checkout',
     'version': '17.0.1.0.0',
-    'summary': 'Tell shoppers when the order will arrive, from the cut-off, the '
-               'working week, the holidays and the destination country.',
+    'summary': 'Tell Odoo shoppers when an order will arrive: \'Order within 3h 12m, delivered by Fri\' from your cut-off, working days, holidays and country.',
     'description': """
 Delivery Promise for the Website
 ================================
